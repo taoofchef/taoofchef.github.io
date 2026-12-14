@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hr"><head><meta charset="utf-8">
-<meta name="build" content="202612150100">
+<meta name="build" content="202612150110">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://taoofchef.github.io/web/logo.jpg">
 <link rel="icon" href="logo.jpg">
 <style>
-@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin.woff2?v=202612150100) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
-@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin-ext.woff2?v=202612150100) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin.woff2?v=202612150110) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
+@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin-ext.woff2?v=202612150110) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
 :root{--ink:#111;--sea:#0b1f3a;--sea2:#123a63;--red:#e3262b;--gold:#ffc93c;--paper:#f6e7c1;--paper2:#e9d29a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -86,26 +86,11 @@ section.sec{padding:50px 0 54px}
 .lead{text-align:center;margin:8px auto 26px;max-width:36em;opacity:.92}
 .halftone{background-color:var(--sea2);background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px);background-size:10px 10px}
 
-/* ---------- treasure map (menu categories) ---------- */
-#jelovnik{background:linear-gradient(var(--sea2),#0e2a4c)}
-.map{position:relative;background:linear-gradient(150deg,var(--paper),var(--paper2));color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 rgba(0,0,0,.6);padding:22px 14px 26px;overflow:hidden}
-.map::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(120,70,0,.18),transparent 40%),radial-gradient(circle at 85% 80%,rgba(120,70,0,.2),transparent 45%);pointer-events:none}
-.map .compass{position:absolute;right:10px;bottom:8px;width:70px;opacity:.55}
-@media(max-width:639px){.map .compass{display:none}}
-.map .route{position:relative;text-align:center;font-family:Bangers,Impact,sans-serif;font-size:22px;letter-spacing:.05em;margin:0 0 14px}
-.isles{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
-@media(min-width:640px){.isles{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:960px){.isles{grid-template-columns:repeat(4,1fr)}}
-.isle{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:#fff8e6;border:3px solid var(--ink);border-radius:40px 34px 44px 30px;padding:9px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15px;line-height:1.15}
-.isle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.isle .e{font-size:26px;flex:none}
-.isle small{display:block;font-weight:500;font-size:12px;opacity:.65}
-.isle.x{background:var(--red);color:#fff}
 .center{text-align:center;margin-top:26px}
 
 
 /* ---------- typed menu ---------- */
-.menu{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.menu{margin-top:0;display:flex;flex-direction:column;gap:14px}
 .cat{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--red);overflow:hidden}
 .cat summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;background:linear-gradient(90deg,var(--gold),#ffdd7a);border-bottom:3px solid transparent}
 .cat summary::-webkit-details-marker{display:none}
@@ -202,7 +187,7 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
 
 <header id="top"><div class="wrap">
   <a class="btn gold cta" href="#jelovnik">📜 Jelovnik</a>
-  <a class="logo" href="#pocetna" aria-label="Tao of Chef – početna"><img src="logo.jpg?v=202612150100" alt="Tao of Chef"></a>
+  <a class="logo" href="#pocetna" aria-label="Tao of Chef – početna"><img src="logo.jpg?v=202612150110" alt="Tao of Chef"></a>
   <button id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 </div></header>
 
@@ -230,7 +215,7 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
     </g>
   </svg>
   <div class="wrap">
-    <img class="logo" src="logo.jpg?v=202612150100" alt="Tao of Chef">
+    <img class="logo" src="logo.jpg?v=202612150110" alt="Tao of Chef">
     <h1 class="manga">Kreni u avanturu okusa!</h1>
     <p class="sub">Sushi · Ramen · Bao · Poke<br>Pizza · Bubble tea<br>Više od 80 jela čeka na tebe.</p>
     <div class="row">
@@ -251,14 +236,6 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
 </div></div>
 
 <section class="sec" id="jelovnik"><div class="wrap">
-  <span class="kicker">Menu</span>
-  <h2 class="title manga">Karta blaga</h2>
-  <p class="lead">Cijeli jelovnik je jedno veliko otočje. Odaberi otok i otplovi do njega.</p>
-  <div class="map">
-    <p class="route">⚓ Start · · · · · · · · · · · ✕ Blago</p>
-    <div class="isles"><a class="isle" href="#predjela"><span class="e">🥟</span><span>Predjela</span></a><a class="isle" href="#salate"><span class="e">🥗</span><span>Salate</span></a><a class="isle" href="#taco"><span class="e">🌮</span><span>Sushi taco</span></a><a class="isle" href="#poke"><span class="e">🥣</span><span>Poke bowl</span></a><a class="isle" href="#krafna"><span class="e">🍩</span><span>Sushi krafna i sushi burger</span></a><a class="isle" href="#handroll"><span class="e">🍣</span><span>Hand roll</span></a><a class="isle" href="#bao"><span class="e">🥙</span><span>Bao, palačinke i rou jia mo</span></a><a class="isle" href="#ramen"><span class="e">🍜</span><span>Ramen, udon, piletina i patka</span></a><a class="isle" href="#sushipizza"><span class="e">🍱</span><span>Tao chef sushi pizza</span></a><a class="isle" href="#pizza"><span class="e">🍕</span><span>Napolitanska pizza</span></a><a class="isle" href="#desert"><span class="e">🍡</span><span>Desert i umaci</span></a><a class="isle" href="#pica"><span class="e">🍺</span><span>Pića</span></a><a class="isle x" href="#bubble"><span class="e">🧋</span><span>Bubble tea</span></a></div>
-    <svg class="compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#111" stroke-width="3"/><path d="M50 6 L58 50 L50 94 L42 50Z" fill="#111"/><path d="M6 50 L50 42 L94 50 L50 58Z" fill="#111" opacity=".5"/><circle cx="50" cy="50" r="5" fill="#e3262b"/></svg>
-  </div>
   <div class="menu"><details class="cat" id="predjela"><summary><span class="e">🥟</span><span class="t">Predjela</span><span class="ar">▼</span></summary><div class="cb"><ul class="items"><li><span class="no">1</span><div class="it"><span class="nm">Gyoza svinjetina (5 kom)</span><span class="ds">svinjetina i povrće sa žara</span></div><span class="pr">6,00 €</span></li><li><span class="no">2</span><div class="it"><span class="nm">Gyoza piletina (5 kom)</span><span class="ds">piletina, kupus, luk, đumbir, češnjak</span></div><span class="pr">6,00 €</span></li><li><span class="no">3</span><div class="it"><span class="nm">Pohana gyoza (5 kom)</span><span class="ds">piletina, kupus, luk, đumbir, češnjak</span></div><span class="pr">6,00 €</span></li><li><span class="no">4</span><div class="it"><span class="nm">Gyoza s povrćem (5 kom)</span><span class="ds">miješano povrće u tijestu od špinata</span></div><span class="pr">4,50 €</span></li><li><span class="no">5</span><div class="it"><span class="nm">Shao mai (5 kom)</span><span class="ds">ravioli s kozicama i svinjetinom</span></div><span class="pr">6,50 €</span></li><li><span class="no">6</span><div class="it"><span class="nm">Har gao shrimp (5 kom)</span><span class="ds">ravioli s kozicama i svinjetinom</span></div><span class="pr">7,00 €</span></li><li><span class="no">7</span><div class="it"><span class="nm">Dim sum (3 kom)</span><span class="ds">svinjetina i povrće</span></div><span class="pr">5,50 €</span></li><li><span class="no">8</span><div class="it"><span class="nm">Xiao long bao (4 kom)</span><span class="ds">svinjetina i povrće</span></div><span class="pr">5,50 €</span></li><li><span class="no">9</span><div class="it"><span class="nm">Takoyaki (5 kom)</span><span class="ds">pečena kuglica od lignje</span></div><span class="pr">6,00 €</span></li><li><span class="no">10</span><div class="it"><span class="nm">Karaage</span><span class="ds">panirana pržena piletina</span></div><span class="pr">7,00 €</span></li><li><span class="no">11</span><div class="it"><span class="nm">Pileći štapići</span><span class="ds">piletina u panko mrvicama</span></div><span class="pr">7,00 €</span></li><li><span class="no">12</span><div class="it"><span class="nm">Pileći ražnjići</span><span class="ds">piletina, jaja, celer, sezam</span></div><span class="pr">6,00 €</span></li><li><span class="no">13</span><div class="it"><span class="nm">Pileća krilca</span><span class="ds">pileća krilca, brašno, sol, češnjak, paprika i biljno ulje</span></div><span class="pr">5,50 €</span></li><li><span class="no">14</span><div class="it"><span class="nm">Pohana piletina s medom</span><span class="ds">pohana piletina, med, sezam</span></div><span class="pr">7,50 €</span></li><li><span class="no">15</span><div class="it"><span class="nm">Ebi tempura (3 kom)</span><span class="ds">kozica u panko mrvicama</span></div><span class="pr">7,50 €</span></li><li><span class="no">16</span><div class="it"><span class="nm">Pohani rakovi (4 kom)</span><span class="ds">rak u panko mrvicama</span></div><span class="pr">5,00 €</span></li><li><span class="no">17</span><div class="it"><span class="nm">Pohani kruh (3 kom)</span><span class="ds">kruh, jaja, mlijeko, sol, ulje</span></div><span class="pr">3,00 €</span></li><li><span class="no">18</span><div class="it"><span class="nm">Čips od jastoga</span><span class="ds">tapioka škrob, kozice, šećer, sol, biljno ulje</span></div><span class="pr">3,30 €</span></li><li><span class="no">19</span><div class="it"><span class="nm">Spring rolls (3 kom)</span><span class="ds">mrkva, kupus, luk, shiitake gljive</span></div><span class="pr">5,00 €</span></li><li><span class="no">20</span><div class="it"><span class="nm">Pohani luk (6 kom)</span><span class="ds">luk, brašno, sol, papar, ulje</span></div><span class="pr">4,00 €</span></li></ul></div></details>
 <details class="cat" id="salate"><summary><span class="e">🥗</span><span class="t">Salate</span><span class="ar">▼</span></summary><div class="cb"><ul class="items"><li><span class="no">21</span><div class="it"><span class="nm">Edamame</span><span class="ds">sojine mahune</span></div><span class="pr">4,00 €</span></li><li><span class="no">22</span><div class="it"><span class="nm">Goma wakame</span><span class="ds">salata od morskih algi, sezam</span></div><span class="pr">4,50 €</span></li><li><span class="no">23</span><div class="it"><span class="nm">Salata hobotnica</span><span class="ds">hobotnica, rikula, limun, paprika, maslina</span></div><span class="pr">7,50 €</span></li><li><span class="no">24</span><div class="it"><span class="nm">Salata kozice</span><span class="ds">kozice, rikula, limun, paprika, maslina</span></div><span class="pr">7,00 €</span></li><li><span class="no">25</span><div class="it"><span class="nm">Salata od lososa</span><span class="ds">losos, salata, kukuruz, limun, rajčice, goma wakame, krastavci, nori alge, rakovica, sezam, mrkva, tabiko, maslinovo ulje, avokado, soja</span></div><span class="pr">8,50 €</span></li><li><span class="no">26</span><div class="it"><span class="nm">Salata od tune</span><span class="ds">tuna, salata, kukuruz, limun, rajčice, goma wakame, krastavci, nori alge, rakovica, sezam, mrkva, tabiko, maslinovo ulje, avokado, soja</span></div><span class="pr">8,50 €</span></li><li><span class="no">27</span><div class="it"><span class="nm">Salata od rakova</span><span class="ds">rakovi, salata, kukuruz, limun, rajčice, goma wakame, krastavci, nori alge, rakovica, sezam, mrkva, tabiko, maslinovo ulje, avokado, soja</span></div><span class="pr">7,50 €</span></li></ul></div></details>
 <details class="cat" id="taco"><summary><span class="e">🌮</span><span class="t">Sushi taco</span><span class="ar">▼</span></summary><div class="cb"><ul class="items"><li><span class="no">28</span><div class="it"><span class="nm">Sushi taco losos</span><span class="ds">losos, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, badem, tapiko, umak od unagi, kečap, avokado i japanese mayo</span></div><span class="pr">7,50 €</span></li><li><span class="no">29</span><div class="it"><span class="nm">Sushi taco unagi</span><span class="ds">unagi, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, pahuljice od tune, umak od unagi, kečap, avokado i japanese mayo</span></div><span class="pr">7,50 €</span></li><li><span class="no">30</span><div class="it"><span class="nm">Sushi taco rakovi</span><span class="ds">rakovi, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, badem, goma wakame, umak od unagi, kečap, avokado i japanese mayo</span></div><span class="pr">7,00 €</span></li><li><span class="no">31</span><div class="it"><span class="nm">Sushi taco tuna</span><span class="ds">kuhana tuna i kukuruz, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, umak od unagi, kečap, avokado i japanese mayo</span></div><span class="pr">7,00 €</span></li><li><span class="no">32</span><div class="it"><span class="nm">Sushi ebi tempura taco</span><span class="ds">ebi tempura, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, umak od unagi, tartar, kečap, thousand island umak, avokado i japanese mayo</span></div><span class="pr">7,00 €</span></li><li><span class="no">33</span><div class="it"><span class="nm">Sushi taco piletina</span><span class="ds">piletina tempura, sushi riža, nori alge, krastavci, mrkva, avokado, sezam, tapiko, umak od unagi, kečap, thousand island umak, tartar i japanese mayo</span></div><span class="pr">6,50 €</span></li></ul></div></details>
@@ -280,14 +257,14 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
   <h2 class="title manga">Traži se!</h2>
   <p class="lead">Preporuka kuhara: najtraženija jela na našem brodu. Dodirni plakat za cijelu kategoriju.</p>
   <div class="posters">
-    <a class="poster" href="#krafna"><div class="hd">Traži se</div><img src="img/krafna.jpg?v=202612150100" alt="Sushi krafna" loading="lazy"><div class="nm">Sushi krafna losos</div><div class="rw">NAGRADA</div><div class="pr">12,00 €</div></a>
-    <a class="poster" href="#poke"><div class="hd">Traži se</div><img src="img/poke.jpg?v=202612150100" alt="Poke bowl" loading="lazy"><div class="nm">Losos poke</div><div class="rw">NAGRADA</div><div class="pr">14,50 €</div></a>
-    <a class="poster" href="#ramen"><div class="hd">Traži se</div><img src="img/ramen.jpg?v=202612150100" alt="Ramen" loading="lazy"><div class="nm">Hot ramen</div><div class="rw">NAGRADA</div><div class="pr">13,50 €</div></a>
-    <a class="poster" href="#sushipizza"><span class="tag">Kapetanov izbor</span><div class="hd">Traži se</div><img src="img/sushipizza.jpg?v=202612150100" alt="Tao chef sushi pizza" loading="lazy"><div class="nm">Tao chef sushi pizza</div><div class="rw">NAGRADA</div><div class="pr">29,00 €</div><div class="note">Rezervacija dan unaprijed</div></a>
-    <a class="poster" href="#predjela"><div class="hd">Traži se</div><img src="img/gyoza.jpg?v=202612150100" alt="Gyoza" loading="lazy"><div class="nm">Gyoza svinjetina</div><div class="rw">NAGRADA</div><div class="pr">6,00 €</div></a>
-    <a class="poster" href="#predjela"><div class="hd">Traži se</div><img src="img/tempura.jpg?v=202612150100" alt="Ebi tempura" loading="lazy"><div class="nm">Ebi tempura</div><div class="rw">NAGRADA</div><div class="pr">7,50 €</div></a>
-    <a class="poster" href="#bao"><div class="hd">Traži se</div><img src="img/bao.jpg?v=202612150100" alt="Bao buns" loading="lazy"><div class="nm">Bao buns patka</div><div class="rw">NAGRADA</div><div class="pr">8,00 €</div></a>
-    <a class="poster" href="#ramen"><div class="hd">Traži se</div><img src="img/patka.jpg?v=202612150100" alt="Hrskava patka" loading="lazy"><div class="nm">Hrskava patka i riža</div><div class="rw">NAGRADA</div><div class="pr">12,50 €</div></a>
+    <a class="poster" href="#krafna"><div class="hd">Traži se</div><img src="img/krafna.jpg?v=202612150110" alt="Sushi krafna" loading="lazy"><div class="nm">Sushi krafna losos</div><div class="rw">NAGRADA</div><div class="pr">12,00 €</div></a>
+    <a class="poster" href="#poke"><div class="hd">Traži se</div><img src="img/poke.jpg?v=202612150110" alt="Poke bowl" loading="lazy"><div class="nm">Losos poke</div><div class="rw">NAGRADA</div><div class="pr">14,50 €</div></a>
+    <a class="poster" href="#ramen"><div class="hd">Traži se</div><img src="img/ramen.jpg?v=202612150110" alt="Ramen" loading="lazy"><div class="nm">Hot ramen</div><div class="rw">NAGRADA</div><div class="pr">13,50 €</div></a>
+    <a class="poster" href="#sushipizza"><span class="tag">Kapetanov izbor</span><div class="hd">Traži se</div><img src="img/sushipizza.jpg?v=202612150110" alt="Tao chef sushi pizza" loading="lazy"><div class="nm">Tao chef sushi pizza</div><div class="rw">NAGRADA</div><div class="pr">29,00 €</div><div class="note">Rezervacija dan unaprijed</div></a>
+    <a class="poster" href="#predjela"><div class="hd">Traži se</div><img src="img/gyoza.jpg?v=202612150110" alt="Gyoza" loading="lazy"><div class="nm">Gyoza svinjetina</div><div class="rw">NAGRADA</div><div class="pr">6,00 €</div></a>
+    <a class="poster" href="#predjela"><div class="hd">Traži se</div><img src="img/tempura.jpg?v=202612150110" alt="Ebi tempura" loading="lazy"><div class="nm">Ebi tempura</div><div class="rw">NAGRADA</div><div class="pr">7,50 €</div></a>
+    <a class="poster" href="#bao"><div class="hd">Traži se</div><img src="img/bao.jpg?v=202612150110" alt="Bao buns" loading="lazy"><div class="nm">Bao buns patka</div><div class="rw">NAGRADA</div><div class="pr">8,00 €</div></a>
+    <a class="poster" href="#ramen"><div class="hd">Traži se</div><img src="img/patka.jpg?v=202612150110" alt="Hrskava patka" loading="lazy"><div class="nm">Hrskava patka i riža</div><div class="rw">NAGRADA</div><div class="pr">12,50 €</div></a>
   </div>
 </div></section>
 
@@ -295,9 +272,9 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
   <span class="kicker">Our story</span>
   <h2 class="title manga">O nama</h2>
   <div class="panels" style="margin-top:22px">
-    <div class="panel"><img src="img/g/losos.jpg?v=202612150100" alt="" loading="lazy"><span class="no">1</span><div class="bubble">Sushi, poke i hand roll!</div></div>
-    <div class="panel"><img src="img/g/noodles.jpg?v=202612150100" alt="" loading="lazy"><span class="no">2</span><span class="snd">SLURP!</span><div class="bubble">Ramen, bao i gyoza…</div></div>
-    <div class="panel"><img src="img/g/pizza.jpg?v=202612150100" alt="" loading="lazy"><span class="no">3</span><span class="snd">NJAM!</span><div class="bubble">…i napolitanska pizza i 27 okusa bubble tea!</div></div>
+    <div class="panel"><img src="img/g/losos.jpg?v=202612150110" alt="" loading="lazy"><span class="no">1</span><div class="bubble">Sushi, poke i hand roll!</div></div>
+    <div class="panel"><img src="img/g/noodles.jpg?v=202612150110" alt="" loading="lazy"><span class="no">2</span><span class="snd">SLURP!</span><div class="bubble">Ramen, bao i gyoza…</div></div>
+    <div class="panel"><img src="img/g/pizza.jpg?v=202612150110" alt="" loading="lazy"><span class="no">3</span><span class="snd">NJAM!</span><div class="bubble">…i napolitanska pizza i 27 okusa bubble tea!</div></div>
   </div>
   <p class="story">Kod nas se Azija i Italija sreću za istim stolom. Sjedni, odaberi s jelovnika i kreni u avanturu okusa.<br>
   <!-- TODO(Yao): replace with the restaurant's own story -->
@@ -310,13 +287,13 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
   <p class="lead">Jedna manga stranica puna okusa.</p>
   <!-- TODO(Yao): add real photos of the restaurant and the team -->
   <div class="page">
-    <img class="w2 h2" src="img/g/noodles.jpg?v=202612150100" alt="Ramen" loading="lazy">
-    <img src="img/krafna.jpg?v=202612150100" alt="Sushi krafna" loading="lazy">
-    <img src="img/g/dimsum.jpg?v=202612150100" alt="Dim sum" loading="lazy">
-    <img class="w2" src="img/g/salata.jpg?v=202612150100" alt="Salata od lososa" loading="lazy">
-    <img src="img/patka.jpg?v=202612150100" alt="Hrskava patka" loading="lazy">
-    <img src="img/g/taco.jpg?v=202612150100" alt="Sushi taco" loading="lazy">
-    <img class="w2" src="img/g/pizza.jpg?v=202612150100" alt="Pizza" loading="lazy">
+    <img class="w2 h2" src="img/g/noodles.jpg?v=202612150110" alt="Ramen" loading="lazy">
+    <img src="img/krafna.jpg?v=202612150110" alt="Sushi krafna" loading="lazy">
+    <img src="img/g/dimsum.jpg?v=202612150110" alt="Dim sum" loading="lazy">
+    <img class="w2" src="img/g/salata.jpg?v=202612150110" alt="Salata od lososa" loading="lazy">
+    <img src="img/patka.jpg?v=202612150110" alt="Hrskava patka" loading="lazy">
+    <img src="img/g/taco.jpg?v=202612150110" alt="Sushi taco" loading="lazy">
+    <img class="w2" src="img/g/pizza.jpg?v=202612150110" alt="Pizza" loading="lazy">
   </div>
 </div></section>
 
@@ -342,7 +319,7 @@ footer img{height:60px;width:auto;margin:0 auto 10px}
 </div></section>
 
 <footer>
-  <img src="logo.jpg?v=202612150100" alt="Tao of Chef">
+  <img src="logo.jpg?v=202612150110" alt="Tao of Chef">
   <p>Tao of Chef · Horvaćanska cesta 23 · 10:00 – 23:30<br>© 2026 Tao of Chef · <a href="#jelovnik">Jelovnik</a></p>
 </footer>
 
