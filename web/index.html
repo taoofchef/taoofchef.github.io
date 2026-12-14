@@ -1,241 +1,287 @@
 <!DOCTYPE html>
 <html lang="hr"><head><meta charset="utf-8">
-<meta name="build" content="202612142310">
+<meta name="build" content="202612142330">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#0b0b0b">
 <title>Tao of Chef – sushi, ramen, bao, poke, pizza i bubble tea</title>
-<meta name="description" content="Tao of Chef – kreni u avanturu okusa: sushi, ramen, bao, poke, pizza i bubble tea. Pogledaj jelovnik.">
+<meta name="description" content="Tao of Chef – sushi, ramen, bao, poke, pizza i bubble tea. Pogledaj jelovnik, preporuke kuhara i kako do nas.">
 <meta property="og:title" content="Tao of Chef">
-<meta property="og:description" content="Kreni u avanturu okusa! Pogledaj jelovnik.">
+<meta property="og:description" content="Sushi, ramen, bao, poke, pizza i bubble tea. Pogledaj jelovnik.">
 <meta property="og:image" content="https://taoofchef.github.io/web/logo.jpg">
 <link rel="icon" href="logo.jpg">
 <style>
-@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin.woff2?v=202612142310) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
-@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin-ext.woff2?v=202612142310) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
-:root{--ink:#111;--sea:#0b1f3a;--sea2:#123a63;--red:#e3262b;--gold:#ffc93c;--paper:#f6e7c1;--paper2:#e9d29a}
+@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin.woff2?v=202612142330) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
+@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin-ext.woff2?v=202612142330) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#0b0b0b;--bg2:#141414;--card:#1a1a1a;--line:#2a2a2a;--red:#e3262b;--red2:#ff4b4f;--gold:#d9a35b;--text:#f2efe9;--muted:#a9a39a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sea);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit}
-.manga{font-family:Bangers,Impact,"Arial Black",sans-serif;letter-spacing:.04em;font-weight:400}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.fx{font-family:Bangers,Impact,"Arial Black",sans-serif;letter-spacing:.05em;font-weight:400}
 
-/* ---------- top bar ---------- */
-#top{position:sticky;top:0;z-index:30;background:#000;border-bottom:3px solid var(--ink);box-shadow:0 3px 0 var(--red)}
-#top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-#top img{height:48px;width:auto;display:block}
-#top nav{display:flex;gap:6px;align-items:center}
-#top nav a.lnk{display:none;text-decoration:none;font-size:15px;padding:8px 10px;opacity:.85}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);font-family:Bangers,Impact,sans-serif;letter-spacing:.06em;font-size:20px;padding:8px 16px;transition:transform .1s,box-shadow .1s}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-@media(min-width:760px){#top nav a.lnk{display:inline-block}}
+/* ---------- header (centred logo + burger, like a classic restaurant site) ---------- */
+#top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);border-bottom:1px solid #000}
+#top .wrap{position:relative;height:66px;display:flex;align-items:center;justify-content:center}
+#top .logo img{height:52px;width:auto}
+#top .cta{position:absolute;left:20px;top:50%;transform:translateY(-50%);display:none}
+#burger{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+#burger i{display:block;width:24px;height:2px;background:#fff;border-radius:1px;transition:transform .25s,opacity .25s}
+body.menu-open #burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open #burger i:nth-child(2){opacity:0}
+body.menu-open #burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(min-width:860px){#top .cta{display:inline-flex}}
+
+#nav{position:fixed;inset:66px 0 0 0;z-index:45;background:rgba(8,8,8,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .25s}
+body.menu-open #nav{opacity:1;pointer-events:auto}
+body.menu-open{overflow:hidden}
+#nav a{font-size:clamp(22px,6vw,30px);text-decoration:none;padding:8px 18px;letter-spacing:.04em;font-weight:600}
+#nav a:hover{color:var(--red2)}
+#nav .btn{margin-top:16px}
+#nav::after{content:"友";position:absolute;right:6%;bottom:6%;font-size:30vmin;line-height:1;color:rgba(227,38,43,.07);pointer-events:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--red);color:#fff;border:0;border-radius:999px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:13px 26px;transition:background .2s,transform .1s}
+.btn:hover{background:var(--red2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
 
 /* ---------- hero ---------- */
-#hero{position:relative;overflow:hidden;text-align:center;padding:26px 0 110px;
-  background:
-   radial-gradient(circle at 50% 42%,rgba(0,0,0,0) 0 26%,rgba(0,0,0,.55) 70%),
-   repeating-conic-gradient(from 0deg at 50% 42%,#1a0606 0 4deg,#7d0f12 4deg 6deg,#1a0606 6deg 11deg,#b3161a 11deg 12deg);}
-#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.6px) 0 0/9px 9px;pointer-events:none}
-#hero .logo{position:relative;width:min(88vw,440px);height:auto;border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-#hero h1{position:relative;font-size:clamp(38px,10vw,76px);line-height:.95;margin:22px 0 6px;color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg)}
-#hero p.sub{position:relative;font-size:clamp(16px,4.4vw,20px);margin:0 auto 22px;max-width:34em;text-shadow:0 2px 6px #000}
-#hero .btn.big{position:relative;font-size:clamp(28px,8vw,40px);padding:14px 26px;border-radius:16px;box-shadow:7px 7px 0 var(--ink);background:var(--gold);color:var(--ink);animation:bob 2.4s ease-in-out infinite}
-@media(max-width:639px){#hero{padding-top:64px}.map .compass{display:none}}
-.fx{position:absolute;font-family:Bangers,Impact,sans-serif;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);pointer-events:none;z-index:1}
-.fx.a{top:14px;left:4%;font-size:clamp(30px,8vw,54px);transform:rotate(-14deg);color:var(--gold)}
-.fx.b{top:46%;right:3%;font-size:clamp(24px,6vw,44px);transform:rotate(12deg)}
-.flag{position:absolute;top:10px;right:10px;width:clamp(58px,15vw,96px);transform-origin:6% 100%;animation:wave 3s ease-in-out infinite;z-index:1}
-.waves{position:absolute;left:0;right:0;bottom:-1px;height:90px;width:100%;display:block}
-.waves .w1{animation:drift 9s linear infinite}
-.waves .w2{animation:drift 6s linear infinite reverse}
+#pocetna{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;margin-top:66px}
+.hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+@media(min-width:860px){.hero-bg{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}}
+#pocetna::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,.88) 75%)}
+/* anime touch: faint manga speed lines over the photos */
+#pocetna::after{content:"";position:absolute;inset:-20%;z-index:1;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 7deg,rgba(255,255,255,.05) 7deg 8deg);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:40px 20px}
+.hero-in .mark{width:min(70vw,320px);margin:0 auto 18px;border-radius:14px;box-shadow:0 10px 40px rgba(227,38,43,.35)}
+.hero-in h1{font-size:clamp(30px,7vw,56px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.hero-in h1 span{color:var(--red2)}
+.hero-in p{font-size:clamp(16px,4vw,19px);color:#ddd;margin:0 auto 26px;max-width:32em}
+.hero-in .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-in .btn{font-size:15px;padding:15px 30px}
+.sticker{position:absolute;z-index:2;font-family:Bangers,Impact,sans-serif;color:#fff;background:var(--red);padding:4px 14px 2px;border-radius:6px;font-size:22px;letter-spacing:.06em;transform:rotate(-8deg);box-shadow:3px 3px 0 #000}
+.sticker.s1{top:22px;left:16px}
+.sticker.s2{bottom:26px;right:16px;transform:rotate(6deg);background:#fff;color:#111}
+@media(max-width:699px){.sticker.s2{display:none}.sticker.s1{top:12px;left:10px;font-size:18px}.hero-in{padding-top:56px}}
 
-/* ---------- section titles ---------- */
-section{padding:46px 0}
-.title{text-align:center;margin:0 0 6px;font-size:clamp(36px,9vw,58px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red)}
-.lead{text-align:center;margin:0 auto 26px;max-width:36em;opacity:.9}
+/* ---------- sections ---------- */
+section.sec{padding:72px 0}
+section.alt{background:var(--bg2)}
+.h{text-align:center;margin:0 0 34px}
+.h .k{display:block;font-family:Bangers,Impact,sans-serif;color:var(--red2);font-size:18px;letter-spacing:.14em;margin-bottom:2px}
+.h h2{display:inline-flex;align-items:center;gap:18px;margin:0;font-size:clamp(26px,6vw,36px);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.h h2::before,.h h2::after{content:"";width:clamp(28px,8vw,60px);height:1px;background:var(--gold)}
+.h p{color:var(--muted);margin:12px auto 0;max-width:36em}
 
-/* ---------- wanted posters ---------- */
-#trazi{background:var(--sea2);background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px);background-size:10px 10px}
-.posters{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(min-width:640px){.posters{grid-template-columns:repeat(3,1fr);gap:22px}}
-@media(min-width:960px){.posters{grid-template-columns:repeat(4,1fr)}}
-.poster{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,var(--paper),var(--paper2));border:3px solid var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.65);padding:10px 10px 12px;text-align:center;position:relative;transition:transform .15s}
-.poster:nth-child(odd){transform:rotate(-1.4deg)}
-.poster:nth-child(even){transform:rotate(1.2deg)}
-.poster:hover,.poster:focus-visible{transform:rotate(0) scale(1.03)}
-.poster::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,#8a0d10);border:2px solid var(--ink)}
-.poster .hd{font-family:Bangers,Impact,sans-serif;font-size:clamp(26px,7vw,36px);line-height:1;letter-spacing:.06em}
-.poster img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--ink);margin:6px 0 8px;filter:sepia(.18) contrast(1.05)}
-.poster .nm{font-family:Bangers,Impact,sans-serif;font-size:clamp(18px,4.8vw,24px);line-height:1.05;letter-spacing:.03em;min-height:2.1em;display:flex;align-items:center;justify-content:center}
-.poster .rw{font-size:11px;letter-spacing:.2em;font-weight:700;margin-top:6px;opacity:.75}
-.poster .pr{font-family:Bangers,Impact,sans-serif;font-size:clamp(24px,6.5vw,32px);line-height:1;color:#8a0d10}
-.poster .note{font-size:11px;font-weight:600;margin-top:4px;color:#8a0d10}
-.poster .tag{position:absolute;top:52%;z-index:1;right:-8px;background:var(--red);color:#fff;font-family:Bangers,Impact,sans-serif;font-size:15px;letter-spacing:.05em;padding:2px 10px;border:2px solid var(--ink);transform:rotate(8deg)}
+/* menu categories */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.cats{grid-template-columns:repeat(4,1fr);gap:16px}}
+.cat{position:relative;display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;text-decoration:none;background:#000}
+.cat img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:transform .4s,opacity .3s}
+.cat:hover img{transform:scale(1.06);opacity:.85}
+.cat span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:clamp(15px,4vw,18px);letter-spacing:.04em}
+.center{text-align:center;margin-top:30px}
 
-/* ---------- treasure map ---------- */
-#karta{background:linear-gradient(#0b1f3a,#0e2a4c)}
-.map{position:relative;background:linear-gradient(150deg,var(--paper),var(--paper2));color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 rgba(0,0,0,.6);padding:22px 14px 26px;overflow:hidden}
-.map::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(120,70,0,.18),transparent 40%),radial-gradient(circle at 85% 80%,rgba(120,70,0,.2),transparent 45%);pointer-events:none}
-.map .compass{position:absolute;right:10px;bottom:8px;width:70px;opacity:.55}
-.isles{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
-@media(min-width:640px){.isles{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:960px){.isles{grid-template-columns:repeat(4,1fr)}}
-.isle{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:#fff8e6;border:3px solid var(--ink);border-radius:40px 34px 44px 30px;padding:9px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15px;line-height:1.15}
-.isle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.isle .e{font-size:26px;flex:none}
-.isle small{display:block;font-weight:500;font-size:12px;opacity:.65}
-.isle.x{background:var(--red);color:#fff}
-.map .route{position:relative;text-align:center;font-family:Bangers,Impact,sans-serif;font-size:22px;letter-spacing:.05em;margin:0 0 14px}
+/* chef's picks */
+.picks{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.picks{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.picks{grid-template-columns:repeat(4,1fr)}}
+.pick{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pick .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pick h3{margin:0;font-size:19px;line-height:1.25}
+.pick p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.pick .pr{font-weight:800;color:var(--gold);font-size:18px}
+.pick .bubble{position:absolute;top:12px;left:12px;font-family:Bangers,Impact,sans-serif;font-size:17px;letter-spacing:.05em;background:#fff;color:#111;padding:3px 12px 1px;border-radius:14px;border:2px solid #111}
+.pick .bubble::after{content:"";position:absolute;left:16px;bottom:-9px;border:5px solid transparent;border-top:7px solid #111}
 
-/* ---------- comic panels ---------- */
-#kako{background:#fff;color:var(--ink);background-image:radial-gradient(rgba(0,0,0,.09) 1.2px,transparent 1.6px);background-size:8px 8px}
-#kako .title{color:var(--gold)}
-#kako .lead{color:var(--ink)}
-.panels{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:760px){.panels{grid-template-columns:1.1fr .9fr 1fr}}
-.panel{position:relative;border:4px solid var(--ink);background:#fff;min-height:210px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.panel:nth-child(1){background:repeating-linear-gradient(100deg,#fff 0 14px,#f1f1f1 14px 16px)}
-.panel:nth-child(2){background:repeating-conic-gradient(from 0deg at 50% 40%,#fff 0 5deg,#ececec 5deg 7deg)}
-.panel:nth-child(3){background:radial-gradient(circle at 50% 40%,#fff5cf,#ffd96a)}
-.panel .big{font-size:76px;line-height:1;text-align:center;margin:8px 0 auto;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
-.panel .no{position:absolute;top:8px;left:10px;font-family:Bangers,Impact,sans-serif;font-size:28px;color:var(--red);-webkit-text-stroke:1px var(--ink)}
-.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 14px;font-weight:700;font-size:17px;align-self:flex-start;max-width:92%}
-.bubble::after{content:"";position:absolute;left:26px;top:-16px;border:8px solid transparent;border-bottom:12px solid var(--ink)}
-.bubble::before{content:"";position:absolute;left:29px;top:-9px;border:5px solid transparent;border-bottom:9px solid #fff;z-index:1}
-.panel .snd{position:absolute;top:14px;right:12px;font-family:Bangers,Impact,sans-serif;font-size:34px;color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(10deg)}
+/* about */
+.about{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:860px){.about{grid-template-columns:1fr 1fr;gap:48px}}
+.about .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.about .pics img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%}
+@media(min-width:860px){.about .pics{grid-template-columns:1fr 1fr}.about .pics img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}}
+.about h3{font-size:clamp(24px,5vw,32px);margin:0 0 12px;line-height:1.2}
+.about p{color:#cfcac2;margin:0 0 14px}
+.todo{border:1px dashed var(--gold);color:var(--gold);border-radius:10px;padding:10px 14px;font-size:14px}
 
-/* ---------- harbour info ---------- */
-#luka{background:linear-gradient(#0e2a4c,#071426)}
+/* gallery */
+.gal{columns:2 160px;column-gap:10px}
+@media(min-width:860px){.gal{columns:4}}
+.gal img{width:100%;margin:0 0 10px;border-radius:10px;break-inside:avoid}
+
+/* location / contact */
 .info{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:760px){.info{grid-template-columns:repeat(3,1fr)}}
-.card{background:#0b1f3a;border:3px solid #fff;border-radius:14px;box-shadow:6px 6px 0 var(--red);padding:18px}
-.card h3{margin:0 0 8px;font-size:28px;color:var(--gold)}
-.card p{margin:0}
-.soon{display:inline-block;border:2px dashed var(--gold);border-radius:8px;padding:6px 10px;color:var(--gold);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.box .ic{font-size:30px;line-height:1}
+.box h3{margin:10px 0 8px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.box p{margin:0;color:#ddd}
+.map{margin-top:16px;border-radius:16px;border:1px dashed #555;min-height:220px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px;background:repeating-linear-gradient(45deg,#121212 0 12px,#161616 12px 24px)}
 
-footer{background:#000;text-align:center;padding:28px 16px 96px;font-size:13px;opacity:.85}
-footer img{height:60px;display:block;margin:0 auto 10px}
+/* reservations band */
+.band{position:relative;overflow:hidden;background:var(--red);text-align:center;padding:56px 20px}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.18) 1.3px,transparent 1.7px) 0 0/10px 10px}
+.band h2{position:relative;margin:0 0 8px;font-size:clamp(26px,6vw,40px);letter-spacing:.06em}
+.band p{position:relative;margin:0 0 20px;color:#ffe9e9}
+.band .btn{position:relative;background:#111}
+.band .btn:hover{background:#000}
 
-/* sticky menu button on phones */
-#fab{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140%);z-index:40;font-size:24px;padding:10px 24px;box-shadow:5px 5px 0 var(--ink);transition:transform .3s}
-#fab.on{transform:translateX(-50%)}
-#fab:active{transform:translateX(-50%) translate(3px,3px)}
+/* social */
+.social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.social span{border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--muted)}
 
-@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
-@keyframes wave{0%,100%{transform:rotate(-4deg) skewY(0)}50%{transform:rotate(3deg) skewY(-3deg)}}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-200px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+footer{background:#000;border-top:1px solid var(--line);text-align:center;padding:36px 20px 40px;color:var(--muted);font-size:14px}
+footer img{height:64px;width:auto;margin:0 auto 12px}
+footer a{color:#ddd}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 
 <header id="top"><div class="wrap">
-  <a href="./" aria-label="Tao of Chef – početna"><img src="logo.jpg?v=202612142310" alt="Tao of Chef"></a>
-  <nav>
-    <a class="lnk" href="#trazi">Specijaliteti</a>
-    <a class="lnk" href="#karta">Karta</a>
-    <a class="lnk" href="#luka">Info</a>
-    <a class="btn" href="https://taoofchef.github.io/">📜 Jelovnik</a>
-  </nav>
+  <a class="btn cta" href="https://taoofchef.github.io/">Jelovnik</a>
+  <a class="logo" href="#pocetna" aria-label="Tao of Chef – početna"><img src="logo.jpg?v=202612142330" alt="Tao of Chef"></a>
+  <button id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 </div></header>
 
-<section id="hero">
-  <span class="fx a">NJAM!</span>
-  <span class="fx b">BAM!</span>
-  <!-- original flag: sushi roll + crossed chopsticks (not from any anime) -->
-  <svg class="flag" viewBox="0 0 100 110" aria-hidden="true">
-    <rect x="4" y="0" width="5" height="110" fill="#5a3a1a" stroke="#111" stroke-width="2"/>
-    <path d="M9 6 C35 0 60 14 96 6 L96 66 C62 74 38 60 9 66 Z" fill="#111" stroke="#000" stroke-width="2"/>
-    <g transform="translate(52 36)">
-      <line x1="-26" y1="-20" x2="26" y2="20" stroke="#e3262b" stroke-width="5" stroke-linecap="round"/>
-      <line x1="26" y1="-20" x2="-26" y2="20" stroke="#e3262b" stroke-width="5" stroke-linecap="round"/>
-      <circle r="15" fill="#fff"/><circle r="11" fill="#1d3b1d"/><circle r="8" fill="#fff"/><circle r="4" fill="#ff7a59"/><circle cx="2.5" cy="2" r="2" fill="#7ac943"/>
-    </g>
-  </svg>
-  <div class="wrap">
-    <img class="logo" src="logo.jpg?v=202612142310" alt="Tao of Chef">
-    <h1 class="manga">Kreni u avanturu okusa!</h1>
-    <p class="sub">Sushi · Ramen · Bao · Poke<br>Pizza · Bubble tea<br>Više od 80 jela čeka na tebe.</p>
-    <a class="btn big" href="https://taoofchef.github.io/">📜 Otvori jelovnik</a>
+<nav id="nav" aria-label="Izbornik">
+  <a href="#pocetna">Početna</a>
+  <a href="#jelovnik">Jelovnik</a>
+  <a href="#preporuka">Preporuka kuhara</a>
+  <a href="#o-nama">O nama</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#lokacija">Lokacija</a>
+  <a href="#kontakt">Kontakt</a>
+  <a class="btn" href="https://taoofchef.github.io/">Otvori jelovnik</a>
+</nav>
+
+<section id="pocetna">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="img/g/noodles.jpg?v=202612142330" alt="">
+    <img src="img/g/losos.jpg?v=202612142330" alt="">
+    <img src="img/g/pizza.jpg?v=202612142330" alt="">
+    <img src="img/g/salata.jpg?v=202612142330" alt="">
   </div>
-  <svg class="waves" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true">
-    <g class="w1"><path d="M0 40 Q50 10 100 40 T200 40 T300 40 T400 40 T500 40 T600 40 T700 40 T800 40 T900 40 T1000 40 T1100 40 T1200 40 T1300 40 T1400 40 T1500 40 T1600 40 T1700 40 T1800 40 V90 H0Z" fill="#1d5a8c" stroke="#111" stroke-width="3"/></g>
-    <g class="w2"><path d="M0 60 Q50 35 100 60 T200 60 T300 60 T400 60 T500 60 T600 60 T700 60 T800 60 T900 60 T1000 60 T1100 60 T1200 60 T1300 60 T1400 60 T1500 60 T1600 60 T1700 60 T1800 60 V90 H0Z" fill="#123a63" stroke="#111" stroke-width="3"/></g>
-  </svg>
+  <span class="sticker s1">NJAM!</span>
+  <div class="hero-in">
+    <img class="mark" src="logo.jpg?v=202612142330" alt="Tao of Chef">
+    <h1>Avantura okusa <span>Azije</span><br>na jednom mjestu</h1>
+    <p>Sushi, ramen, bao, poke, gyoza, napolitanska pizza i bubble tea. Više od 80 jela na jelovniku.</p>
+    <div class="row">
+      <a class="btn" href="https://taoofchef.github.io/">Pogledaj jelovnik</a>
+      <a class="btn ghost" href="#lokacija">Kako do nas</a>
+    </div>
+  </div>
+  <span class="sticker s2">Itadakimasu!</span>
 </section>
 
-<section id="trazi"><div class="wrap">
-  <h2 class="title manga">Traži se!</h2>
-  <p class="lead">Najtraženija jela na našem brodu. Dodirni plakat i otvori jelovnik.</p>
-  <div class="posters">
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/krafna.jpg?v=202612142310" alt="Sushi krafna" loading="lazy"><div class="nm">Sushi krafna losos</div><div class="rw">NAGRADA</div><div class="pr">12,00 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/poke.jpg?v=202612142310" alt="Poke bowl" loading="lazy"><div class="nm">Losos poke</div><div class="rw">NAGRADA</div><div class="pr">14,50 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/ramen.jpg?v=202612142310" alt="Ramen" loading="lazy"><div class="nm">Hot ramen</div><div class="rw">NAGRADA</div><div class="pr">13,50 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><span class="tag">Kapetanov izbor</span><div class="hd">Traži se</div><img src="img/sushipizza.jpg?v=202612142310" alt="Tao chef sushi pizza" loading="lazy"><div class="nm">Tao chef sushi pizza</div><div class="rw">NAGRADA</div><div class="pr">29,00 €</div><div class="note">Rezervacija dan unaprijed</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/gyoza.jpg?v=202612142310" alt="Gyoza" loading="lazy"><div class="nm">Gyoza svinjetina</div><div class="rw">NAGRADA</div><div class="pr">6,00 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/tempura.jpg?v=202612142310" alt="Ebi tempura" loading="lazy"><div class="nm">Ebi tempura</div><div class="rw">NAGRADA</div><div class="pr">7,50 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/bao.jpg?v=202612142310" alt="Bao buns" loading="lazy"><div class="nm">Bao buns patka</div><div class="rw">NAGRADA</div><div class="pr">8,00 €</div></a>
-    <a class="poster" href="https://taoofchef.github.io/"><div class="hd">Traži se</div><img src="img/patka.jpg?v=202612142310" alt="Hrskava patka" loading="lazy"><div class="nm">Hrskava patka i riža</div><div class="rw">NAGRADA</div><div class="pr">12,50 €</div></a>
+<section class="sec" id="jelovnik"><div class="wrap">
+  <div class="h"><span class="k">Menu</span><h2>Jelovnik</h2><p>Od predjela do deserta. Dodirni kategoriju i otvori cijeli jelovnik.</p></div>
+  <div class="cats">
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/g/dimsum.jpg?v=202612142330" alt="" loading="lazy"><span>Predjela i dim sum</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/g/taco.jpg?v=202612142330" alt="" loading="lazy"><span>Sushi i hand roll</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/poke.jpg?v=202612142330" alt="" loading="lazy"><span>Poke bowl i salate</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/ramen.jpg?v=202612142330" alt="" loading="lazy"><span>Ramen i udon</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/bao.jpg?v=202612142330" alt="" loading="lazy"><span>Bao i palačinke</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/patka.jpg?v=202612142330" alt="" loading="lazy"><span>Piletina i patka</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/g/pizza.jpg?v=202612142330" alt="" loading="lazy"><span>Pizza</span></a>
+    <a class="cat" href="https://taoofchef.github.io/"><img src="img/g/krafna2.jpg?v=202612142330" alt="" loading="lazy"><span>Sushi krafna i burger</span></a>
+  </div>
+  <p class="center"><a class="btn" href="https://taoofchef.github.io/">Otvori cijeli jelovnik</a></p>
+</div></section>
+
+<section class="sec alt" id="preporuka"><div class="wrap">
+  <div class="h"><span class="k">Chef's pick</span><h2>Preporuka kuhara</h2></div>
+  <div class="picks">
+    <article class="pick"><span class="bubble">Hit!</span><img src="img/krafna.jpg?v=202612142330" alt="Sushi krafna losos" loading="lazy"><div class="b"><h3>Sushi krafna losos</h3><p>Losos, sushi riža, avokado, goma wakame, sezam, pistacija i japanese mayo.</p><span class="pr">12,00 €</span></div></article>
+    <article class="pick"><img src="img/poke.jpg?v=202612142330" alt="Losos poke" loading="lazy"><div class="b"><h3>Losos poke</h3><p>Sushi riža, losos, edamame, wakame, avokado, mango i umak od unagija.</p><span class="pr">14,50 €</span></div></article>
+    <article class="pick"><img src="img/ramen.jpg?v=202612142330" alt="Hot ramen" loading="lazy"><div class="b"><h3>Hot ramen</h3><p>Piletina, jaje, salata, rajčica, alge, edamame i sir.</p><span class="pr">13,50 €</span></div></article>
+    <article class="pick"><span class="bubble">Samo uz rezervaciju</span><img src="img/sushipizza.jpg?v=202612142330" alt="Tao chef sushi pizza" loading="lazy"><div class="b"><h3>Tao chef sushi pizza</h3><p>Tuna, losos, piletina, ebi tempura, avokado i još puno toga. Rezervacija dan unaprijed.</p><span class="pr">29,00 €</span></div></article>
   </div>
 </div></section>
 
-<section id="karta"><div class="wrap">
-  <h2 class="title manga">Karta blaga</h2>
-  <p class="lead">Sve što te čeka na našem jelovniku. Dodirni otok i otvori jelovnik.</p>
-  <div class="map">
-    <p class="route">⚓ Start · · · · · · · · · · · ✕ Blago</p>
-    <div class="isles">
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🥟</span><span>Predjela<small>gyoza, dim sum, tempura</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🥗</span><span>Salate<small>losos, tuna, hobotnica</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🌮</span><span>Sushi taco</span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🥣</span><span>Poke bowl</span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍩</span><span>Sushi krafna<small>i sushi burger</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍣</span><span>Hand roll<small>i panko hand roll</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🥙</span><span>Bao<small>i palačinke</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍜</span><span>Ramen i udon<small>piletina i patka</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍕</span><span>Sushi pizza<small>desert, umaci</small></span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍕</span><span>Napolitanska pizza</span></a>
-      <a class="isle" href="https://taoofchef.github.io/"><span class="e">🍺</span><span>Pića<small>sokovi, pivo, vino, kava</small></span></a>
-      <a class="isle x" href="https://taoofchef.github.io/"><span class="e">🧋</span><span>Bubble tea<small style="opacity:.85">27 okusa</small></span></a>
+<section class="sec" id="o-nama"><div class="wrap">
+  <div class="about">
+    <div class="pics">
+      <img src="img/tempura.jpg?v=202612142330" alt="Ebi tempura" loading="lazy">
+      <img src="img/gyoza.jpg?v=202612142330" alt="Gyoza" loading="lazy">
+      <img src="img/g/losos.jpg?v=202612142330" alt="Sashimi od lososa" loading="lazy">
     </div>
-    <svg class="compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#111" stroke-width="3"/><path d="M50 6 L58 50 L50 94 L42 50Z" fill="#111"/><path d="M6 50 L50 42 L94 50 L50 58Z" fill="#111" opacity=".5"/><circle cx="50" cy="50" r="5" fill="#e3262b"/><text x="50" y="24" text-anchor="middle" font-size="14" font-family="Bangers,Impact" fill="#f6e7c1">S</text></svg>
+    <div>
+      <div class="h" style="text-align:left;margin-bottom:18px"><span class="k">Our story</span></div>
+      <h3>Tao of Chef – put kuhara</h3>
+      <p>Kod nas se Azija i Italija sreću za istim stolom: sushi krafne i hand rollovi, ramen, bao, gyoza, hrskava patka, ručno rađena napolitanska pizza i bubble tea u 27 okusa.</p>
+      <!-- TODO(Yao): replace with the restaurant's own story (since when, who cooks, what makes it special) -->
+      <p class="todo">Ovdje dolazi kratka priča o restoranu (od kada radite, tko kuha, po čemu ste posebni).</p>
+    </div>
   </div>
 </div></section>
 
-<section id="kako"><div class="wrap">
-  <h2 class="title manga">Kako do blaga?</h2>
-  <p class="lead">Tri koraka. Lakše nego naći otok na karti.</p>
-  <div class="panels">
-    <div class="panel"><span class="no">1</span><div class="big">📱</div><div class="bubble">Skeniraj QR kod na stolu!</div></div>
-    <div class="panel"><span class="no">2</span><span class="snd">FLIP!</span><div class="big">📖</div><div class="bubble">Listaj jelovnik prstom.</div></div>
-    <div class="panel"><span class="no">3</span><span class="snd">NJAM!</span><div class="big">🍣🍜</div><div class="bubble">Uživaj u avanturi okusa!</div></div>
+<section class="sec alt" id="galerija"><div class="wrap">
+  <div class="h"><span class="k">Gallery</span><h2>Galerija</h2></div>
+  <!-- TODO(Yao): add real photos of the restaurant, the team and the food -->
+  <div class="gal">
+    <img src="img/g/noodles.jpg?v=202612142330" alt="Ramen" loading="lazy">
+    <img src="img/krafna.jpg?v=202612142330" alt="Sushi krafna" loading="lazy">
+    <img src="img/g/salata.jpg?v=202612142330" alt="Salata od lososa" loading="lazy">
+    <img src="img/g/dimsum.jpg?v=202612142330" alt="Dim sum" loading="lazy">
+    <img src="img/patka.jpg?v=202612142330" alt="Hrskava patka" loading="lazy">
+    <img src="img/g/pizza.jpg?v=202612142330" alt="Pizza" loading="lazy">
+    <img src="img/g/taco.jpg?v=202612142330" alt="Sushi taco" loading="lazy">
+    <img src="img/bao.jpg?v=202612142330" alt="Bao" loading="lazy">
   </div>
 </div></section>
 
-<section id="luka"><div class="wrap">
-  <h2 class="title manga">Luka</h2>
-  <p class="lead">Gdje nas naći i kada smo otvoreni.</p>
+<div class="band">
+  <h2 class="fx">Rezerviraj stol!</h2>
+  <p>Za Tao chef sushi pizzu javi se dan unaprijed.</p>
+  <a class="btn" href="#kontakt">Kontakt</a>
+</div>
+
+<section class="sec" id="lokacija"><div class="wrap">
+  <div class="h"><span class="k">Find us</span><h2>Lokacija</h2></div>
   <div class="info">
-    <!-- TODO(Yao): upiši radno vrijeme -->
-    <div class="card"><h3 class="manga">🕰 Radno vrijeme</h3><p><span class="soon">Uskoro</span></p></div>
-    <!-- TODO(Yao): upiši adresu (i link na Google Maps) -->
-    <div class="card"><h3 class="manga">🗺 Adresa</h3><p><span class="soon">Uskoro</span></p></div>
-    <!-- TODO(Yao): upiši telefon / Instagram / e-mail -->
-    <div class="card"><h3 class="manga">📣 Kontakt</h3><p><span class="soon">Uskoro</span></p></div>
+    <!-- TODO(Yao): address -->
+    <div class="box"><div class="ic">📍</div><h3>Adresa</h3><p class="todo">Uskoro</p></div>
+    <!-- TODO(Yao): opening hours -->
+    <div class="box"><div class="ic">🕒</div><h3>Radno vrijeme</h3><p class="todo">Uskoro</p></div>
+    <!-- TODO(Yao): payment methods / parking etc. -->
+    <div class="box"><div class="ic">💳</div><h3>Plaćanje</h3><p class="todo">Uskoro</p></div>
   </div>
+  <!-- TODO(Yao): Google Maps embed once the address is known -->
+  <div class="map">Karta će se pojaviti ovdje čim dodamo adresu.</div>
+</div></section>
+
+<section class="sec alt" id="kontakt"><div class="wrap">
+  <div class="h"><span class="k">Contact</span><h2>Kontakt</h2></div>
+  <div class="info">
+    <!-- TODO(Yao): phone -->
+    <div class="box"><div class="ic">📞</div><h3>Telefon</h3><p class="todo">Uskoro</p></div>
+    <!-- TODO(Yao): e-mail -->
+    <div class="box"><div class="ic">✉️</div><h3>E-mail</h3><p class="todo">Uskoro</p></div>
+    <!-- TODO(Yao): delivery (Wolt / Glovo?) -->
+    <div class="box"><div class="ic">🛵</div><h3>Dostava</h3><p class="todo">Uskoro</p></div>
+  </div>
+  <div class="h" style="margin:40px 0 16px"><h2 style="font-size:20px">Prati nas</h2></div>
+  <!-- TODO(Yao): Instagram / Facebook / TikTok links -->
+  <div class="social"><span>Instagram</span><span>Facebook</span><span>TikTok</span></div>
 </div></section>
 
 <footer>
-  <img src="logo.jpg?v=202612142310" alt="Tao of Chef">
-  © Tao of Chef · <a href="https://taoofchef.github.io/">Jelovnik</a>
+  <img src="logo.jpg?v=202612142330" alt="Tao of Chef">
+  <p>© 2026 Tao of Chef · Sva prava pridržana · <a href="https://taoofchef.github.io/">Jelovnik</a></p>
 </footer>
 
-<a id="fab" class="btn" href="https://taoofchef.github.io/">📜 Jelovnik</a>
-
 <script>
-// show the floating "Jelovnik" button once the big hero button scrolls away
-const big = document.querySelector('#hero .btn.big'), fab = document.getElementById('fab');
-new IntersectionObserver(([e]) => fab.classList.toggle('on', !e.isIntersecting)).observe(big);
+const b = document.getElementById('burger'), nav = document.getElementById('nav');
+function setMenu(open) { document.body.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open); }
+b.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 </script>
 <script>
 // auto-update: if a newer version is published, reload once to show it
